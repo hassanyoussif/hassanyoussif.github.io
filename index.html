@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hassan Youssif — Portfolio</title>
+<meta name="claude:search" content="An interactive online portfolio for a senior urban planning engineer, with a hero, expertise, and project cards filtered by urban planning and urban design. Clicking a project opens a full-screen slide viewer with thumbnails, arrows, keyboard and zoom. Bilingual Arabic and English with a language switch; monochrome greys with deep green and gold accents, like an architect's portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#111413);--bg2:light-dark(#e8e9e6,#191d1c);--card:light-dark(#fff,#1c2120);--ink:light-dark(#141817,#eceeed);--mut:light-dark(#646a68,#9aa19f);--line:light-dark(#d9dbd8,#2b3130);--green:light-dark(#2c4a43,#8db4a9);--gold:light-dark(#9c7a2f,#cfae67);--dark:#141817}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic","Montserrat",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body{font-family:"Montserrat","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800}
+h2{font-size:clamp(30px,4.4vw,48px);color:var(--ink)}
+.lead{color:var(--mut);max-width:62ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{font:800 18px/1 Montserrat,sans-serif;letter-spacing:.02em;text-decoration:none;margin-inline-end:auto;direction:ltr}
+.brand b{color:var(--mut)}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;padding:9px 14px;border-radius:99px;font-size:15px;color:var(--mut)}
+.nav a:hover{background:var(--bg2);color:var(--ink)}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:40px;padding:0 16px;font-weight:600}
+.cta{background:var(--ink);color:var(--bg);text-decoration:none;border-radius:99px;padding:10px 18px;font-weight:600;font-size:15px}
+@media(max-width:760px){.nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">HASSAN <b>YOUSSIF</b></a>
+  <nav class="nav">
+    <a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a>
+    <a href="#expertise"><span class="ar">الخبرات</span><span class="en">Expertise</span></a>
+    <a href="#about"><span class="ar">نبذة</span><span class="en">About</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button"><span class="ar">EN</span><span class="en">عربي</span></button>
+  <a class="cta" href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+</div></header>
+
+<style>
+.hero{position:relative;background:#f6f6f4;color:#141817;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;min-height:min(84vh,760px);gap:24px}
+.hero-img{position:absolute;inset-block:0;inset-inline-end:0;width:58%;background:url(img/hero.webp) center/cover;filter:grayscale(1) contrast(1.05)}
+html[dir=rtl] .hero-img{transform:scaleX(-1)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#f6f6f4 0,transparent 35%)}
+.hero-txt{position:relative;z-index:1;padding-block:56px}
+.hero .tags{font:500 13px/1.8 Montserrat,sans-serif;color:#555;direction:ltr;text-align:start}
+.name{font:900 clamp(54px,9vw,112px)/.92 Montserrat,sans-serif;letter-spacing:-.01em;direction:ltr;margin:18px 0 10px}
+html[dir=rtl] .name{text-align:right}
+.name span{display:block;color:#7b7f7d}
+.role{font-size:clamp(18px,2.2vw,24px);font-weight:600;margin:0 0 6px}
+.hero p{color:#555;max-width:46ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;background:#141817;color:#fff;border:0;text-decoration:none;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.btn i{width:28px;height:28px;border-radius:50%;background:#9c7a2f;display:grid;place-items:center;font-style:normal;font-size:12px}
+.ghost{color:#141817;text-decoration:none;font-weight:600;border-bottom:1px solid #9c7a2f;padding:4px 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero-img{position:relative;width:auto;height:240px;inset:auto;margin:0 calc(-1*clamp(16px,4vw,40px))}.hero-img::after{background:linear-gradient(to top,#f6f6f4,transparent 50%)}.hero-txt{padding-top:28px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-txt">
+      <div class="tags">STRATEGIC PLANNING · URBAN DESIGN · GIS &amp; SPATIAL ANALYSIS · SUSTAINABLE URBAN DEVELOPMENT</div>
+      <h1 class="name">HASSAN<span>YOUSSIF</span></h1>
+      <div class="role"><span class="ar">مهندس تخطيط عمراني أول</span><span class="en">Senior Urban Planning Engineer</span></div>
+      <p><span class="ar">تخطيط المدن وصناعة المستقبل. أكثر من 7 سنوات في التخطيط العمراني ونظم المعلومات الجغرافية ومشاريع التنمية في السعودية ومصر وعُمان.</span><span class="en">Planning cities, shaping futures. 7+ years in urban planning, GIS and urban development projects across Saudi Arabia, Egypt and Oman.</span></p>
+      <div class="btns">
+        <button class="btn" type="button" id="openAll"><i>▶</i><span class="ar">شاهد البورتفوليو كاملاً</span><span class="en">View full portfolio</span></button>
+        <a class="ghost" href="#projects"><span class="ar">تصفّح المشاريع</span><span class="en">Browse projects</span></a>
+      </div>
+    </div>
+    <div></div>
+  </div>
+  <div class="hero-img" aria-hidden="true"></div>
+</section>
+
+<style>
+.stats{background:var(--dark);color:#eceeed}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:28px 20px;border-inline-start:1px solid #2b3130}
+.stat b{display:block;font:800 clamp(30px,4vw,44px)/1 Montserrat,sans-serif;color:#cfae67}
+.stat span{color:#a9b0ae;font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats"><div class="wrap">
+  <div class="stat"><b>7+</b><span class="ar">سنوات خبرة مهنية</span><span class="en">Years of professional experience</span></div>
+  <div class="stat"><b>3</b><span class="ar">دول: السعودية، مصر، عُمان</span><span class="en">Countries: KSA, Egypt &amp; Oman</span></div>
+  <div class="stat"><b>13</b><span class="ar">مشروعاً مختاراً</span><span class="en">Selected projects</span></div>
+  <div class="stat"><b>GIS</b><span class="ar">تخطيط قائم على البيانات</span><span class="en">Data-driven planning</span></div>
+</div></section>
+
+<style>
+.sec{padding:clamp(56px,8vw,96px) 0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:48px;padding:0 18px;font-weight:600;display:flex;align-items:center;gap:10px}
+.tab small{color:var(--mut);font:500 14px Montserrat,sans-serif}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--bg2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .k{font-size:13px;color:var(--green);font-weight:600}
+.card h3{font-size:20px;line-height:1.3;font-weight:700}
+.card .m{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.card .m b{font:600 14px Montserrat,sans-serif;color:var(--ink)}
+</style>
+<section class="sec" id="projects"><div class="wrap">
+  <div class="head">
+    <div><h2><span class="ar">المشاريع المختارة</span><span class="en">Selected projects</span></h2>
+    <p class="lead"><span class="ar">اضغط على أي مشروع لعرض لوحاته كاملة، وتنقّل بالأسهم أو بالسحب.</span><span class="en">Open any project to see its boards; move with the arrows or by swiping.</span></p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#expertise{background:var(--bg2)}
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.ex div{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--line)}
+.ex h3{font-size:19px;margin-bottom:12px;color:var(--green)}
+.ex ul{margin:0;padding:0;list-style:none;color:var(--mut);font-size:15px}
+.ex li{padding:6px 0;border-top:1px solid var(--line)}
+@media(max-width:900px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ex{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="expertise"><div class="wrap">
+  <h2><span class="ar">مجالات الخبرة</span><span class="en">Core expertise</span></h2>
+  <div class="ex" id="ex"></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.about img{border-radius:22px;filter:grayscale(1);background:#e9e9e7;width:100%;aspect-ratio:830/893;object-fit:cover}
+.about p{font-size:17px;color:var(--mut);max-width:60ch}
+.pill{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:360px}}
+</style>
+<section class="sec" id="about"><div class="wrap about">
+  <img src="img/portrait.webp" alt="Hassan Youssif" loading="lazy">
+  <div>
+    <h2><span class="ar">نبذة عني</span><span class="en">Profile</span></h2>
+    <p><span class="ar">مهندس تخطيط عمراني بخبرة تتجاوز 7 سنوات في التخطيط العمراني ونظم المعلومات الجغرافية وإدارة البيانات المكانية ومشاريع التنمية العمرانية في السعودية ومصر وعُمان. أركّز على التخطيط المبني على البيانات، والمراجعة الفنية وتصحيح المخططات، والتحليل المكاني، والتنسيق بين التخصصات للوصول إلى بيئات عمرانية عملية ومستدامة.</span><span class="en">Urban Planning Engineer with 7+ years of professional experience in urban planning, GIS, spatial data management and urban development projects across Saudi Arabia, Egypt and Oman. Focused on data-driven planning, technical review, plan correction, spatial analysis and multidisciplinary coordination to deliver practical and sustainable urban environments.</span></p>
+    <div class="pill"><span>ArcGIS Pro</span><span>AutoCAD</span><span>Lumion</span><span class="ar">مراجعة واعتماد المخططات</span><span class="en">Plan review &amp; approval</span><span class="ar">المخططات الهيكلية والاستراتيجية</span><span class="en">Structural &amp; strategic plans</span></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--dark);color:#eceeed}
+.contact h2{color:#fff}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}
+.cl a,.cl div{display:block;text-decoration:none;border:1px solid #2f3634;border-radius:16px;padding:18px 20px;transition:border-color .2s}
+.cl a:hover{border-color:#cfae67}
+.cl small{display:block;color:#9aa19f;font-size:13px}
+.cl b{font:600 15px Montserrat,sans-serif;direction:ltr;display:block;overflow-wrap:anywhere;text-align:start}
+html[dir=rtl] .cl b{text-align:right}
+footer{background:var(--dark);color:#7d8482;font-size:13px;border-top:1px solid #2b3130;padding:20px 0}
+</style>
+<section class="sec contact" id="contact"><div class="wrap">
+  <h2><span class="ar">لنعمل معاً</span><span class="en">Let’s work together</span></h2>
+  <div class="cl">
+    <a href="mailto:hassanyoussif95@gmail.com"><small><span class="ar">البريد الإلكتروني</span><span class="en">Email</span></small><b>hassanyoussif95@gmail.com</b></a>
+    <a href="https://wa.me/966575403973"><small><span class="ar">واتساب / هاتف</span><span class="en">WhatsApp / Phone</span></small><b>+966 575 403 973</b></a>
+    <a href="https://www.linkedin.com/in/hassan-youssif"><small>LinkedIn</small><b>in/hassan-youssif</b></a>
+    <a href="https://www.behance.net/hassanyoussif119"><small>Behance</small><b>hassanyoussif119</b></a>
+    <div><small><span class="ar">الموقع</span><span class="en">Location</span></small><b><span class="ar">المدينة المنورة، السعودية</span><span class="en">Madinah, Saudi Arabia</span></b></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Hassan Youssif</div></footer>
+
+<style>
+.vw{position:fixed;inset:0;z-index:50;background:#0d0f0f;color:#eee;display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.vw.on{display:grid}
+.vbar{display:flex;align-items:center;gap:12px;padding:12px clamp(12px,3vw,28px);border-bottom:1px solid #222}
+.vbar h3{font-size:17px;font-weight:600;margin-inline-end:auto;line-height:1.3}
+.vbar small{display:block;color:#8b9290;font-size:13px;font-weight:400}
+.vb{width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#181b1b;display:grid;place-items:center;font-size:18px}
+.vb:hover{border-color:#cfae67}
+.cnt{font:500 14px Montserrat,sans-serif;color:#aaa;direction:ltr}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px)}
+.slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:zoom-in;background:#222}
+.nv{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;z-index:2;background:rgba(20,24,23,.75)}
+.prev{inset-inline-start:14px}.next{inset-inline-end:14px}
+html[dir=rtl] .nv{transform:scaleX(-1)}
+.stage{position:relative;min-height:0;overflow:hidden}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px clamp(12px,3vw,28px) 14px;border-top:1px solid #222}
+.thumbs button{flex:none;border:2px solid transparent;border-radius:6px;padding:0;background:none;opacity:.55}
+.thumbs button[aria-current=true]{border-color:#cfae67;opacity:1}
+.thumbs img{width:112px;height:63px;object-fit:cover;border-radius:4px}
+.zoom{position:fixed;inset:0;z-index:60;background:#000;overflow:auto;display:none;cursor:grab}
+.zoom.on{display:block}
+.zoom img{width:250%;max-width:none;user-select:none;-webkit-user-drag:none}
+.zoom .vb{position:fixed;top:14px;inset-inline-end:14px}
+@media(max-width:600px){.nv{display:none}.thumbs img{width:84px;height:47px}}
+</style>
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vbar">
+    <h3 id="vt"></h3>
+    <span class="cnt" id="vc"></span>
+    <button class="vb" type="button" id="vz" aria-label="Zoom">⤢</button>
+    <button class="vb" type="button" id="vx" aria-label="Close">✕</button>
+  </div>
+  <div class="stage">
+    <div class="track" id="track"></div>
+    <button class="vb nv prev" type="button" id="vp" aria-label="Previous">‹</button>
+    <button class="vb nv next" type="button" id="vn" aria-label="Next">›</button>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+<div class="zoom" id="zoom"><img id="zimg" alt=""><button class="vb" type="button" id="zx" aria-label="Close zoom">✕</button></div>
+
+<script>
+{
+const P=[
+ {id:'madinah',g:'up',pages:[5,6,7],y:'2023–2026',
+  ar:{t:'تصحيح واعتماد المخططات التفصيلية والتنظيمية بالمدينة المنورة',l:'المدينة المنورة، السعودية',k:'تخطيط عمراني · GIS · مراجعة فنية'},
+  en:{t:'Madinah Plan Correction & Approval',l:'Madinah, Saudi Arabia',k:'Urban planning · GIS · Technical review'}},
+ {id:'basyoun',g:'up',pages:[8,9,10,11,12,13],y:'2021–2023',
+  ar:{t:'المخطط الاستراتيجي لمركز بسيون',l:'الغربية، مصر',k:'تخطيط استراتيجي · تحليل مكاني'},
+  en:{t:'Basyoun City Strategic Plan',l:'Gharbia, Egypt',k:'Strategic planning · Spatial analysis'}},
+ {id:'hurghada',g:'up',pages:[14,15,16,17],y:'2021–2023',
+  ar:{t:'المخطط الاستراتيجي لمدينة الغردقة',l:'البحر الأحمر، مصر',k:'تخطيط استراتيجي · تنمية ساحلية'},
+  en:{t:'Hurghada City Strategic Plan',l:'Red Sea, Egypt',k:'Strategic planning · Coastal development'}},
+ {id:'salalah',g:'up',pages:[18,19,20,21],y:'2022–2023',
+  ar:{t:'المخطط الهيكلي لصلالة الكبرى',l:'ظفار، عُمان',k:'تخطيط هيكلي · تنمية إقليمية'},
+  en:{t:'Greater Salalah Structural Plan',l:'Dhofar, Oman',k:'Structural planning · Regional development'}},
+ {id:'ghala',g:'up',pages:[22,23,24,25],y:'2022–2023',
+  ar:{t:'المخطط الهيكلي لمنطقة غلا الاقتصادية',l:'مسقط، عُمان',k:'تخطيط هيكلي · تنمية اقتصادية'},
+  en:{t:'Ghala Economic Zone Structural Plan',l:'Muscat, Oman',k:'Structural planning · Economic development'}},
+ {id:'abusimbel',g:'up',pages:[26,27],y:'2022–2023',
+  ar:{t:'الرؤية المقترحة لمنطقة محطة قطار أبو سمبل',l:'أسوان، مصر',k:'تصميم عمراني · تنمية مكانية'},
+  en:{t:'Abu Simbel Train Station Area Vision',l:'Aswan, Egypt',k:'Urban design · Station-area development'}},
+ {id:'karker',g:'ud',pages:[29,30,31,32],y:'2023',
+  ar:{t:'المنطقة الاقتصادية بوادي كركر',l:'أسوان، مصر',k:'تصميم عمراني · تنمية اقتصادية'},
+  en:{t:'Wadi Karker Economic Zone',l:'Aswan, Egypt',k:'Urban design · Economic development'}},
+ {id:'nac',g:'ud',pages:[33,34],y:'2022–2023',
+  ar:{t:'المنطقة الصناعية بالعاصمة الإدارية الجديدة',l:'العاصمة الإدارية، مصر',k:'منطقة صناعية · تنمية عمرانية'},
+  en:{t:'New Administrative Capital Industrial Zone',l:'New Administrative Capital, Egypt',k:'Industrial zone · Urban development'}},
+ {id:'garden',g:'ud',pages:[35,36],y:'2023',
+  ar:{t:'مشروع جاردن كابيتال السكني',l:'العاصمة الإدارية، مصر',k:'تنمية سكنية · مخطط ثلاثي الأبعاد'},
+  en:{t:'Garden Capital Residential Development',l:'New Administrative Capital, Egypt',k:'Residential development · 3D master plan'}},
+ {id:'newcairo',g:'ud',pages:[37,38,39],y:'2023',
+  ar:{t:'منطقة متعددة الاستعمالات شمال محور المشير',l:'القاهرة الجديدة، مصر',k:'استعمالات مختلطة · بدائل تخطيطية'},
+  en:{t:'Mixed-Use District, North of El-Moshir Axis',l:'New Cairo, Egypt',k:'Mixed use · Planning alternatives'}},
+ {id:'sakaka',g:'ud',pages:[40,41],y:'2023',
+  ar:{t:'مجمع فلل ملقا سكاكا',l:'سكاكا، السعودية',k:'تنمية سكنية · 50 فيلا'},
+  en:{t:'Malqa Sakaka Villas Community',l:'Sakaka, Saudi Arabia',k:'Residential development · 50 villas'}},
+ {id:'massif',g:'ud',pages:[42,43,44,45,46],y:'2024',
+  ar:{t:'أنسنة مركز خدمات حي المصيف',l:'الرياض، السعودية',k:'أنسنة · مركز خدمات حي'},
+  en:{t:'Humanizing Al-Massif District Services Center',l:'Riyadh, Saudi Arabia',k:'Humanization · District services'}},
+ {id:'cairo',g:'ud',pages:[47,48],y:'2023',
+  ar:{t:'الحفاظ على القاهرة التاريخية الجنوبية وتطويرها',l:'القاهرة، مصر',k:'حفاظ عمراني · إحياء الأحياء'},
+  en:{t:'Historic South Cairo Conservation & Development',l:'Cairo, Egypt',k:'Urban conservation · Regeneration'}}
+];
+const ALL={id:'all',pages:Array.from({length:49},(_,i)=>i+1),y:'2026',ar:{t:'البورتفوليو كاملاً',l:'49 لوحة'},en:{t:'Full portfolio',l:'49 boards'}};
+const EX=[
+ {ar:['التخطيط العمراني','التخطيط الاستراتيجي','المخططات العامة','مراجعة المخططات','الأنظمة والسياسات'],en:['Urban planning','Strategic planning','Master planning','Plan review','Regulatory & policy']},
+ {ar:['التصميم العمراني','التنمية العمرانية','الفراغات العامة','الاستعمالات المختلطة','الدراسات العمرانية'],en:['Urban design','Urban development','Public realm','Mixed-use planning','Urban studies']},
+ {ar:['نظم المعلومات الجغرافية','إدارة البيانات المكانية','التحقق من البيانات','الخرائط والتحليل','التمثيل الجغرافي'],en:['GIS & spatial analysis','Spatial data management','Data validation','Mapping & analysis','Geospatial visualization']},
+ {ar:['التنمية العمرانية المستدامة','التخطيط المستدام','المدن المرنة','التصميم المتمحور حول الإنسان','الاعتبارات البيئية'],en:['Sustainable development','Sustainable planning','Resilient cities','People-centered design','Environmental considerations']}
+];
+const T=[{g:'all',ar:'الكل',en:'All'},{g:'up',ar:'تخطيط عمراني',en:'Urban planning'},{g:'ud',ar:'تصميم عمراني',en:'Urban design'}];
+const $=i=>document.getElementById(i);
+let lang='ar',grp='all',cur=null,idx=0;
+try{lang=localStorage.getItem('hy-lang')||'ar'}catch(e){}
+
+function tabs(){
+  $('tabs').innerHTML=T.map(t=>`<button class="tab" role="tab" type="button" data-g="${t.g}" aria-selected="${t.g===grp}">${t[lang]} <small>${t.g==='all'?P.length:P.filter(p=>p.g===t.g).length}</small></button>`).join('');
+}
+function grid(){
+  $('grid').innerHTML=P.filter(p=>grp==='all'||p.g===grp).map(p=>`<button class="card" type="button" data-id="${p.id}">
+    <figure><img src="img/c-${p.id}.webp" alt="" loading="lazy"></figure>
+    <div class="b"><span class="k">${p[lang].k}</span><h3>${p[lang].t}</h3>
+    <div class="m"><span>${p[lang].l}</span><b>${p.y}</b></div></div></button>`).join('');
+}
+function ex(){
+  $('ex').innerHTML=EX.map(e=>`<div><h3>${e[lang][0]}</h3><ul>${e[lang].slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+function setLang(l){
+  lang=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  try{localStorage.setItem('hy-lang',l)}catch(e){}
+  tabs();grid();ex();if(cur)head();
+}
+const n2=n=>String(n).padStart(2,'0');
+function head(){$('vt').innerHTML=`${cur[lang].t}<small>${cur[lang].l}${cur.id==='all'?'':' · '+cur.y}</small>`}
+function open(p,push=true){
+  cur=p;idx=0;head();
+  $('track').innerHTML=p.pages.map(n=>`<div class="slide"><img src="img/s/${n2(n)}.webp" alt="" ${n===p.pages[0]?'':'loading="lazy"'}></div>`).join('');
+  $('thumbs').innerHTML=p.pages.map((n,i)=>`<button type="button" data-i="${i}" aria-label="${i+1}"><img src="img/t/${n2(n)}.webp" alt="" loading="lazy"></button>`).join('');
+  $('vw').classList.add('on');document.body.style.overflow='hidden';
+  $('track').scrollLeft=0;mark();
+  if(push&&location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
+  $('vx').focus();
+}
+function close(){
+  $('vw').classList.remove('on');$('zoom').classList.remove('on');document.body.style.overflow='';cur=null;
+  if(location.hash&&location.hash!=='#projects')history.replaceState(null,'','#projects');
+}
+function go(i){
+  if(!cur)return;idx=Math.max(0,Math.min(cur.pages.length-1,i));
+  $('track').children[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});mark();
+}
+function mark(){
+  $('vc').textContent=`${idx+1} / ${cur.pages.length}`;
+  [...$('thumbs').children].forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx)b.scrollIntoView({inline:'nearest',block:'nearest'})});
+}
+let st;
+$('track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('track');const i=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);if(cur&&i!==idx){idx=i;mark()}},80)});
+function zoom(){
+  const z=$('zoom');$('zimg').src=`img/s/${n2(cur.pages[idx])}.webp`;z.classList.add('on');
+  requestAnimationFrame(()=>{z.scrollLeft=(z.scrollWidth-z.clientWidth)/2*(document.dir==='rtl'?-1:1);z.scrollTop=(z.scrollHeight-z.clientHeight)/2});
+}
+const rtl=()=>document.documentElement.dir==='rtl';
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){grp=b.dataset.g;tabs();grid()}});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(P.find(p=>p.id===b.dataset.id))});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('track').addEventListener('click',e=>{if(e.target.tagName==='IMG')zoom()});
+$('vp').onclick=()=>go(idx-1);$('vn').onclick=()=>go(idx+1);
+$('vx').onclick=close;$('vz').onclick=zoom;$('zx').onclick=()=>$('zoom').classList.remove('on');
+$('openAll').onclick=()=>open(ALL);
+$('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+addEventListener('keydown',e=>{
+  if($('zoom').classList.contains('on')){if(e.key==='Escape')$('zoom').classList.remove('on');return}
+  if(!cur)return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowRight')go(idx+(rtl()?-1:1));
+  else if(e.key==='ArrowLeft')go(idx+(rtl()?1:-1));
+});
+// drag to pan in zoom
+{let d=null;const z=$('zoom');
+ z.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d={x:e.clientX,y:e.clientY,l:z.scrollLeft,t:z.scrollTop};z.style.cursor='grabbing'});
+ addEventListener('pointermove',e=>{if(d){z.scrollLeft=d.l-(e.clientX-d.x);z.scrollTop=d.t-(e.clientY-d.y)}});
+ addEventListener('pointerup',()=>{d=null;z.style.cursor=''});}
+function route(){const h=location.hash.slice(1);const p=P.find(x=>x.id===h)||(h==='portfolio'?ALL:null);if(p)open(p,false)}
+addEventListener('hashchange',route);
+setLang(lang);route();
+}
+</script>
+</body>
+</html>
