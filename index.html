@@ -134,7 +134,7 @@ html[dir=rtl] .name{text-align:right}
 
 <style>
 #expertise{background:var(--bg2)}
-.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .ex div{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--line)}
 .ex h3{font-size:19px;margin-bottom:12px;color:var(--green)}
 .ex ul{margin:0;padding:0;list-style:none;color:var(--mut);font-size:15px}
@@ -380,10 +380,10 @@ const P=[
 ];
 const ALL={id:'all',pages:Array.from({length:49},(_,i)=>i+1),t:s('البورتفوليو كاملاً','Full portfolio'),l:s('49 لوحة','49 boards')};
 const EX=[
- {ar:['التخطيط العمراني','التخطيط الاستراتيجي','المخططات العامة','مراجعة المخططات','الأنظمة والسياسات'],en:['Urban planning','Strategic planning','Master planning','Plan review','Regulatory & policy']},
- {ar:['التصميم العمراني','التنمية العمرانية','الفراغات العامة','الاستعمالات المختلطة','الدراسات العمرانية'],en:['Urban design','Urban development','Public realm','Mixed-use planning','Urban studies']},
- {ar:['نظم المعلومات الجغرافية','إدارة البيانات المكانية','التحقق من البيانات','الخرائط والتحليل','التمثيل الجغرافي'],en:['GIS & spatial analysis','Spatial data management','Data validation','Mapping & analysis','Geospatial visualization']},
- {ar:['التنمية العمرانية المستدامة','التخطيط المستدام','المدن المرنة','التصميم المتمحور حول الإنسان','الاعتبارات البيئية'],en:['Sustainable development','Sustainable planning','Resilient cities','People-centered design','Environmental considerations']}
+ {ar:['التخطيط العمراني','المخططات الاستراتيجية للمدن','المخططات الهيكلية والإقليمية','تخطيط المناطق الاقتصادية والصناعية','استعمالات الأراضي وتدرّج التجمعات','تصحيح ومراجعة واعتماد المخططات','الأنظمة والاشتراطات العمرانية'],en:['Urban planning','City strategic plans','Structural & regional plans','Economic & industrial zones','Land use & settlement hierarchy','Plan correction, review & approval','Planning regulations & codes']},
+ {ar:['التصميم العمراني','أنسنة المدن ومراكز خدمات الأحياء','المجمعات والأحياء السكنية','المناطق متعددة الاستعمالات','الفراغات العامة وتجربة المشاة','الحفاظ العمراني والمناطق التاريخية','تطوير مناطق المحطات والبوابات'],en:['Urban design','Humanization & district centers','Residential communities','Mixed-use districts','Public realm & walkability','Urban conservation & heritage','Station-area & gateway development']},
+ {ar:['التصميم المعماري والواجهات','واجهات الفلل الحديثة والكلاسيكية','المباني السكنية والشقق','تجديد الواجهات قبل وبعد','المباني التجارية والمعارض والمحطات','الفنادق والمنتجعات','الأسوار والمداخل والإضاءة'],en:['Architecture & facades','Modern & classic villa facades','Residential & apartment buildings','Facade renovation','Commercial buildings, showrooms & stations','Hotels & resorts','Fences, entrances & lighting']}, {ar:['نظم المعلومات الجغرافية','التحليل المكاني','إدارة البيانات المكانية والمساحية','التحقق من بيانات قطع الأراضي','الخرائط التحليلية','التمثيل الجغرافي'],en:['GIS & spatial analysis','Spatial analysis','Spatial & cadastral data management','Parcel data validation','Analytical mapping','Geospatial visualization']},
+ {ar:['الإظهار المعماري والعمراني','رندر المخططات العامة ثلاثي الأبعاد','لقطات جوية وعلى مستوى الشارع','المخططات المرسومة يدوياً','القطاعات والتجربة المكانية','لوحات العرض والبورتفوليو'],en:['Architectural & urban visualization','3D masterplan rendering','Aerial & street-level views','Hand-drawn masterplans','Sections & spatial experience','Presentation boards']}, {ar:['الاستدامة واللاندسكيب','التخطيط المستدام','المدن المرنة','التصميم المتمحور حول الإنسان','تصميم اللاندسكيب والحدائق','الطاقة الشمسية والبنية الخضراء'],en:['Sustainability & landscape','Sustainable planning','Resilient cities','People-centered design','Landscape & garden design','Solar & green infrastructure']}
 ];
 const T=[{g:'all',ar:'الكل',en:'All'},{g:'up',ar:'تخطيط عمراني',en:'Urban planning'},{g:'ud',ar:'تصميم عمراني',en:'Urban design'}];
 const $=i=>document.getElementById(i);
