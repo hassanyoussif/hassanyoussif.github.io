@@ -126,7 +126,7 @@ html[dir=rtl] .name{text-align:right}
 <section class="sec" id="projects"><div class="wrap">
   <div class="head">
     <div><h2><span class="ar">المشاريع المختارة</span><span class="en">Selected projects</span></h2>
-    <p class="lead"><span class="ar">اضغط على أي مشروع لعرض لوحاته كاملة، وتنقّل بالأسهم أو بالسحب.</span><span class="en">Open any project to see its boards; move with the arrows or by swiping.</span></p></div>
+    <p class="lead"><span class="ar">افتح أي مشروع واختر طريقة العرض: القصة، أو معرض الصور، أو اللوحات الأصلية.</span><span class="en">Open any project and pick a view: the story, the image gallery or the original boards.</span></p></div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -187,15 +187,89 @@ footer{background:var(--dark);color:#7d8482;font-size:13px;border-top:1px solid 
 </div></section>
 <footer><div class="wrap">© 2026 Hassan Youssif</div></footer>
 
+
+<style>
+.pj{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none;overscroll-behavior:contain}
+.pj.on{display:block}
+.pbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pbar .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;flex:none}
+.ib:hover{border-color:var(--gold)}
+html[dir=rtl] .flip{transform:scaleX(-1)}
+.pbar h2{font-size:17px;font-weight:700;line-height:1.3;margin-inline-end:auto;max-width:44ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:flex;background:var(--bg2);border-radius:99px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:99px;min-height:40px;padding:0 16px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.seg svg{width:16px;height:16px}
+.pn{display:flex;gap:6px}
+@media(max-width:820px){.pbar h2{flex:1 1 100%;order:-1;max-width:none}.seg{flex:1}.seg button{flex:1;justify-content:center;padding:0 8px}.seg .lbl{font-size:14px}}
+@media(max-width:520px){.seg svg{display:none}}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,56px)}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;cursor:zoom-in}
+.ph .k{color:var(--green);font-weight:600;font-size:15px}
+.ph h1{font-size:clamp(30px,4.2vw,46px);line-height:1.15;margin:10px 0 16px}
+.ph p{color:var(--mut);font-size:17px;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--card);padding:12px 16px}
+.facts small{display:block;color:var(--mut);font-size:13px}
+.facts b{font-weight:600;font-size:15px}
+.facts div:last-child:nth-child(odd){grid-column:span 2}
+@media(max-width:820px){.ph{grid-template-columns:1fr}.ph img{order:-1;aspect-ratio:16/9}}
+.chap{padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.chap h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px;display:flex;gap:14px;align-items:baseline}
+.chap h3 span{font:600 15px Montserrat,sans-serif;color:var(--gold)}
+.chap>p{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+.sg figure{margin:0;border-radius:14px;overflow:hidden;background:var(--bg2);cursor:zoom-in;border:1px solid var(--line)}
+.sg figure.w{grid-column:span 2}
+.sg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.sg figure:hover img{transform:scale(1.03)}
+.sg figure.w img{object-fit:contain;height:auto;background:#fff}
+@media(max-width:600px){.sg{grid-template-columns:1fr}.sg figure.w{grid-column:auto}}
+.mas{columns:3 260px;column-gap:14px;padding-block:28px 56px}
+.mas figure{margin:0 0 14px;break-inside:avoid;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--bg2);border:1px solid var(--line)}
+.mas img{width:100%;height:auto;transition:transform .4s}
+.mas figure:hover img{transform:scale(1.03)}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;padding-block:28px 56px}
+.bd button{all:unset;cursor:zoom-in;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:block}
+.bd button:focus-visible{outline:2px solid var(--gold)}
+.bd img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.bd span{display:block;padding:10px 14px;font:500 14px Montserrat,sans-serif;color:var(--mut)}
+.note{color:var(--mut);margin:24px 0 0}
+.pnext{display:flex;justify-content:space-between;gap:12px;padding-block:24px 64px;border-top:1px solid var(--line)}
+.pnext button{all:unset;cursor:pointer;flex:1;border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--card)}
+.pnext button:hover{border-color:var(--gold)}
+.pnext small{display:block;color:var(--mut);font-size:13px}
+.pnext b{font-weight:600}
+.pnext .nx{text-align:end}
+</style>
+<div class="pj" id="pj" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="pbar"><div class="wrap">
+    <button class="ib" type="button" id="pback" aria-label="Back"><span class="flip">←</span></button>
+    <h2 id="pt"></h2>
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-m="story"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h12M2 7h12M2 11h8"/></svg><span class="lbl"><span class="ar">القصة</span><span class="en">Story</span></span></button>
+      <button type="button" data-m="gallery"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="5" height="7"/><rect x="9" y="2" width="5" height="4"/><rect x="9" y="8" width="5" height="6"/><rect x="2" y="11" width="5" height="3"/></svg><span class="lbl"><span class="ar">المعرض</span><span class="en">Gallery</span></span></button>
+      <button type="button" data-m="boards"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="3" width="13" height="9"/><path d="M5 14h6"/></svg><span class="lbl"><span class="ar">اللوحات</span><span class="en">Boards</span></span></button>
+    </div>
+    <div class="pn">
+      <button class="ib" type="button" id="pprev" aria-label="Previous project"><span class="flip">‹</span></button>
+      <button class="ib" type="button" id="pnext" aria-label="Next project"><span class="flip">›</span></button>
+    </div>
+  </div></div>
+  <div class="wrap" id="pbody"></div>
+</div>
+
 <style>
 .vw{position:fixed;inset:0;z-index:50;background:#0d0f0f;color:#eee;display:none;grid-template-rows:auto minmax(0,1fr) auto}
 .vw.on{display:grid}
 .vbar{display:flex;align-items:center;gap:12px;padding:12px clamp(12px,3vw,28px);border-bottom:1px solid #222}
 .vbar h3{font-size:17px;font-weight:600;margin-inline-end:auto;line-height:1.3}
 .vbar small{display:block;color:#8b9290;font-size:13px;font-weight:400}
-.vb{width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#181b1b;display:grid;place-items:center;font-size:18px}
+.vb{width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#181b1b;display:grid;place-items:center;font-size:18px;color:#eee}
 .vb:hover{border-color:#cfae67}
 .cnt{font:500 14px Montserrat,sans-serif;color:#aaa;direction:ltr}
+.stage{position:relative;min-height:0;overflow:hidden}
 .track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px)}
@@ -203,16 +277,15 @@ footer{background:var(--dark);color:#7d8482;font-size:13px;border-top:1px solid 
 .nv{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;z-index:2;background:rgba(20,24,23,.75)}
 .prev{inset-inline-start:14px}.next{inset-inline-end:14px}
 html[dir=rtl] .nv{transform:scaleX(-1)}
-.stage{position:relative;min-height:0;overflow:hidden}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px clamp(12px,3vw,28px) 14px;border-top:1px solid #222}
 .thumbs button{flex:none;border:2px solid transparent;border-radius:6px;padding:0;background:none;opacity:.55}
 .thumbs button[aria-current=true]{border-color:#cfae67;opacity:1}
-.thumbs img{width:112px;height:63px;object-fit:cover;border-radius:4px}
+.thumbs img{width:100px;height:64px;object-fit:cover;border-radius:4px}
 .zoom{position:fixed;inset:0;z-index:60;background:#000;overflow:auto;display:none;cursor:grab}
 .zoom.on{display:block}
 .zoom img{width:250%;max-width:none;user-select:none;-webkit-user-drag:none}
 .zoom .vb{position:fixed;top:14px;inset-inline-end:14px}
-@media(max-width:600px){.nv{display:none}.thumbs img{width:84px;height:47px}}
+@media(max-width:600px){.nv{display:none}.thumbs img{width:76px;height:50px}}
 </style>
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="vbar">
@@ -232,48 +305,80 @@ html[dir=rtl] .nv{transform:scaleX(-1)}
 
 <script>
 {
+// image sizes [w,h] per project; image 1 is the cover photo
+const D={"abusimbel":[[1409,1536],[2000,1416]],"basyoun":[[862,941],[2000,1809],[2000,1809],[2000,1475],[2000,1471],[2000,1471]],"cairo":[[1409,1536],[1955,1275],[662,679],[662,679],[743,679],[662,679],[662,679]],"garden":[[1409,1536],[1424,784],[1113,1142],[662,679],[662,679],[662,679],[415,679]],"ghala":[[720,785],[2000,1288],[2000,1288],[2000,1287]],"hurghada":[[862,941],[1374,2000],[787,608],[787,608],[1344,2000],[1373,2000],[1374,2000],[1379,2000]],"karker":[[1409,1536],[1423,2000],[1127,950],[1127,874],[2000,1562],[2000,649],[1362,551],[1362,544],[2000,518],[2000,508]],"madinah":[[860,938],[2000,1414],[2000,1414],[1624,752],[939,664],[816,577]],"massif":[[825,900],[1355,947],[632,323],[1347,761],[877,900],[877,900],[877,900],[877,900],[1762,892],[877,900],[877,900],[877,900],[877,900],[877,900],[2000,576],[2000,588],[1620,186],[1616,186]],"nac":[[1409,1536],[2000,1181],[1113,1142],[662,679],[662,679],[662,679],[415,679]],"newcairo":[[826,941],[1442,1109],[819,630],[819,630],[2000,1278],[662,679],[662,679],[662,679],[415,679],[1113,1142]],"sakaka":[[936,1021],[953,525],[877,900],[877,900],[877,900],[877,900],[551,900]],"salalah":[[862,941],[2000,1415],[2000,1416],[2000,1415]]};
+const s=(ar,en)=>({ar,en});
+const ROLE_UP=s('عضو فريق المشروع — مخطط عمراني','Project team member — Urban planner');
 const P=[
  {id:'madinah',g:'up',pages:[5,6,7],y:'2023–2026',
-  ar:{t:'تصحيح واعتماد المخططات التفصيلية والتنظيمية بالمدينة المنورة',l:'المدينة المنورة، السعودية',k:'تخطيط عمراني · GIS · مراجعة فنية'},
-  en:{t:'Madinah Plan Correction & Approval',l:'Madinah, Saudi Arabia',k:'Urban planning · GIS · Technical review'}},
+  t:s('تصحيح واعتماد المخططات التفصيلية والتنظيمية بالمدينة المنورة','Madinah Plan Correction & Approval'),
+  l:s('المدينة المنورة، السعودية','Madinah, Saudi Arabia'),k:s('تخطيط عمراني · GIS · مراجعة فنية','Urban planning · GIS · Technical review'),
+  type:s('تخطيط عمراني وتصحيح مخططات','Urban planning & plan correction'),role:s('قائد فريق — اعتماد المخططات من وكالة التخطيط العمراني','Team leader — plan approval with the Urban Planning Agency'),
+  o:s('مشروع شامل لتصحيح واعتماد المخططات التفصيلية والتنظيمية داخل المدينة المنورة، لضمان توافقها مع الاشتراطات العمرانية ودقة بيانات قطع الأراضي.','A comprehensive plan correction and approval project for cadastral and planning schemes within Madinah, ensuring alignment with urban regulations and accurate land parcel data.'),
+  c:[{t:s('تنسيق الهيكل العمراني والمخططات','Urban structure & cadastral coordination'),i:[2]},
+     {t:s('نموذج لمخطط تفصيلي معتمد بعد التصحيح','An approved detailed plan after correction'),d:s('التخطيط النهائي وتوزيع الاستعمالات والقطع وشبكة الشوارع والخدمات العامة.','Final layout, land-use distribution, parcels, street network and public facilities.'),i:[3,4,5,6]}]},
  {id:'basyoun',g:'up',pages:[8,9,10,11,12,13],y:'2021–2023',
-  ar:{t:'المخطط الاستراتيجي لمركز بسيون',l:'الغربية، مصر',k:'تخطيط استراتيجي · تحليل مكاني'},
-  en:{t:'Basyoun City Strategic Plan',l:'Gharbia, Egypt',k:'Strategic planning · Spatial analysis'}},
+  t:s('المخطط الاستراتيجي لمركز بسيون','Basyoun City Strategic Plan'),l:s('الغربية، مصر','Gharbia, Egypt'),k:s('تخطيط استراتيجي · تحليل مكاني','Strategic planning · Spatial analysis'),
+  type:s('تخطيط عمراني استراتيجي','Strategic urban planning'),role:ROLE_UP,
+  o:s('إطار استراتيجي يوجّه النمو المستقبلي لبسيون والقرى المحيطة بها من خلال تدرّج المستوطنات وتوجيه استعمالات الأراضي وتنسيق أولويات التنمية. يخدم المركز نحو 426 ألف نسمة في مدينة و4 قرى أم و24 قرية تابعة و102 عزبة.','A strategic framework guiding the future growth of Basyoun and its surrounding villages through settlement hierarchy, land-use direction and coordinated development priorities. The centre serves about 426,000 people across 1 city, 4 mother villages, 24 satellite villages and 102 hamlets.'),
+  c:[{t:s('المخطط العمراني المقترح','The proposed urban plan'),i:[2]},{t:s('السياق العام وأدوار التجمعات','Project context & settlement roles'),i:[3]},{t:s('الهيكل العمراني والتنمية المكانية','Spatial structure & development framework'),i:[4]},{t:s('المخطط الاستراتيجي لاستعمالات الأراضي','Proposed land-use plan'),i:[5]},{t:s('المشروعات التنموية المقترحة','Priority development projects'),d:s('22 موقعاً لأنشطة صناعية وزراعية ولوجستية وسياحية وتطوير عمراني.','22 sites for industrial, agricultural, logistic, tourism and upgrading projects.'),i:[6]}]},
  {id:'hurghada',g:'up',pages:[14,15,16,17],y:'2021–2023',
-  ar:{t:'المخطط الاستراتيجي لمدينة الغردقة',l:'البحر الأحمر، مصر',k:'تخطيط استراتيجي · تنمية ساحلية'},
-  en:{t:'Hurghada City Strategic Plan',l:'Red Sea, Egypt',k:'Strategic planning · Coastal development'}},
+  t:s('المخطط الاستراتيجي لمدينة الغردقة','Hurghada City Strategic Plan'),l:s('البحر الأحمر، مصر','Red Sea, Egypt'),k:s('تخطيط استراتيجي · تنمية ساحلية','Strategic planning · Coastal development'),
+  type:s('تخطيط استراتيجي وتنمية ساحلية','Strategic planning & coastal development'),role:ROLE_UP,
+  o:s('مخطط استراتيجي يوجّه النمو العمراني للغردقة وهيكل استعمالات الأراضي والتنمية طويلة المدى على ساحل البحر الأحمر، مع دمج الاعتبارات العمرانية والاقتصادية والسياحية والبيئية حتى 2030.','A strategic plan guiding Hurghada’s urban growth, land-use structure and long-term development along the Red Sea, integrating urban, economic, tourism and environmental considerations to 2030.'),
+  c:[{t:s('المخطط الاستراتيجي العام 2030','General strategic plan 2030'),i:[2,3,4]},{t:s('التنمية العمرانية الاستراتيجية','Strategic urban development'),d:s('مناطق الإسكان والخدمات القائمة ومراحل التنمية المقترحة.','Existing housing and services, and proposed development stages.'),i:[5,6]},{t:s('التغذية الكهربائية وشبكة التوزيع','Power supply & electrical network'),i:[7,8]}]},
  {id:'salalah',g:'up',pages:[18,19,20,21],y:'2022–2023',
-  ar:{t:'المخطط الهيكلي لصلالة الكبرى',l:'ظفار، عُمان',k:'تخطيط هيكلي · تنمية إقليمية'},
-  en:{t:'Greater Salalah Structural Plan',l:'Dhofar, Oman',k:'Structural planning · Regional development'}},
+  t:s('المخطط الهيكلي لصلالة الكبرى','Greater Salalah Structural Plan'),l:s('ظفار، عُمان','Dhofar, Oman'),k:s('تخطيط هيكلي · تنمية إقليمية','Structural planning · Regional development'),
+  type:s('تخطيط هيكلي','Structural planning'),role:ROLE_UP,
+  o:s('مخطط هيكلي استراتيجي لصلالة الكبرى يضع إطاراً للتنمية الإقليمية يربط صلالة بالتجمعات المحيطة، ويعزز إمكانية الوصول الإقليمي، ويوجّه النمو العمراني والبنية التحتية بشكل منسق.','A strategic structural plan for Greater Salalah, establishing a regional framework that connects Salalah with surrounding settlements, strengthens regional accessibility and guides coordinated urban and infrastructure growth.'),
+  c:[{t:s('الموقع الاستراتيجي والترابط الإقليمي','Regional connectivity & strategic location'),i:[2]},{t:s('مقومات المدينة وإمكانات التنمية','City assets & development potential'),i:[3]},{t:s('تحديات التنمية العمرانية','Urban development challenges'),i:[4]}]},
  {id:'ghala',g:'up',pages:[22,23,24,25],y:'2022–2023',
-  ar:{t:'المخطط الهيكلي لمنطقة غلا الاقتصادية',l:'مسقط، عُمان',k:'تخطيط هيكلي · تنمية اقتصادية'},
-  en:{t:'Ghala Economic Zone Structural Plan',l:'Muscat, Oman',k:'Structural planning · Economic development'}},
+  t:s('المخطط الهيكلي لمنطقة غلا الاقتصادية','Ghala Economic Zone Structural Plan'),l:s('مسقط، عُمان','Muscat, Oman'),k:s('تخطيط هيكلي · تنمية اقتصادية','Structural planning · Economic development'),
+  type:s('تخطيط إقليمي وتنمية اقتصادية','Regional planning & economic development'),role:ROLE_UP,
+  o:s('رؤية استراتيجية لمنطقة غلا الاقتصادية الكبرى تربط الأنشطة الاقتصادية والنمو العمراني والبنية التحتية، لتعزيز دور المنطقة كعقدة رئيسية بين مراكز مسقط والمطار والموانئ.','A strategic vision for the Greater Ghala Economic Zone linking economic activity, urban growth and infrastructure, positioning the zone as a key node between Muscat’s centres, airport and ports.'),
+  c:[{t:s('الموقع الإقليمي والترابط الاقتصادي','Regional position & economic connectivity'),i:[2]},{t:s('الرؤية على مستوى مسقط','Muscat-wide vision'),i:[3]},{t:s('الأهمية المكانية لغلا','Spatial significance of Ghala'),i:[4]}]},
  {id:'abusimbel',g:'up',pages:[26,27],y:'2022–2023',
-  ar:{t:'الرؤية المقترحة لمنطقة محطة قطار أبو سمبل',l:'أسوان، مصر',k:'تصميم عمراني · تنمية مكانية'},
-  en:{t:'Abu Simbel Train Station Area Vision',l:'Aswan, Egypt',k:'Urban design · Station-area development'}},
+  t:s('الرؤية المقترحة لمنطقة محطة قطار أبو سمبل','Abu Simbel Train Station Area Vision'),l:s('أسوان، مصر','Aswan, Egypt'),k:s('تصميم عمراني · تنمية مكانية','Urban design · Station-area development'),
+  type:s('تطوير منطقة محطة','Station-area development'),role:ROLE_UP,
+  o:s('رؤية مقترحة للمنطقة المحيطة بمحطة قطار أبو سمبل تركز على تطوير منطقة المحطة وتحسين الوصول وربط البنية التحتية للنقل بالسياق العمراني والسياحي المحيط.','A proposed vision for the area around Abu Simbel Train Station, focused on station-area development, better access and stronger links between transport infrastructure and the surrounding urban and tourism context.'),
+  c:[{t:s('الفكرة التصميمية وأهداف التخطيط','Design concept & planning objectives'),i:[2]}]},
  {id:'karker',g:'ud',pages:[29,30,31,32],y:'2023',
-  ar:{t:'المنطقة الاقتصادية بوادي كركر',l:'أسوان، مصر',k:'تصميم عمراني · تنمية اقتصادية'},
-  en:{t:'Wadi Karker Economic Zone',l:'Aswan, Egypt',k:'Urban design · Economic development'}},
+  t:s('المنطقة الاقتصادية بوادي كركر','Wadi Karker Economic Zone'),l:s('أسوان، مصر','Aswan, Egypt'),k:s('تصميم عمراني · تنمية اقتصادية','Urban design · Economic development'),
+  type:s('تخطيط منطقة اقتصادية','Economic zone planning'),
+  o:s('رؤية لوادي كركر كمحور اقتصادي ولوجستي في جنوب مصر، تستفيد من موقعه قرب بحيرة ناصر وارتباطه بطرق التجارة الإقليمية، مع مخطط عام يدمج الأنشطة الصناعية والتجارية واللوجستية والخدمية.','A vision for Wadi Karker as an economic and logistics hub in southern Egypt, using its location near Lake Nasser and regional trade routes, with a master plan integrating industrial, commercial, logistics and service activities.'),
+  c:[{t:s('بوابة استراتيجية وطرق التجارة','A strategic gateway & trade routes'),d:s('طريق مقترح بطول 40 كم يربط محطة أبو سمبل بشبكة الطرق الإقليمية.','A proposed 40 km route linking Abu Simbel Station with the regional road network.'),i:[2,3,4]},{t:s('المخطط العام للمنطقة الاقتصادية والاستثمارية','General master plan'),i:[5]},{t:s('تصوّرات ثلاثية الأبعاد','3D master plan visualizations'),i:[6,7,8,9,10]}]},
  {id:'nac',g:'ud',pages:[33,34],y:'2022–2023',
-  ar:{t:'المنطقة الصناعية بالعاصمة الإدارية الجديدة',l:'العاصمة الإدارية، مصر',k:'منطقة صناعية · تنمية عمرانية'},
-  en:{t:'New Administrative Capital Industrial Zone',l:'New Administrative Capital, Egypt',k:'Industrial zone · Urban development'}},
+  t:s('المنطقة الصناعية بالعاصمة الإدارية الجديدة','New Administrative Capital Industrial Zone'),l:s('العاصمة الإدارية، مصر','New Administrative Capital, Egypt'),k:s('منطقة صناعية · تنمية عمرانية','Industrial zone · Urban development'),
+  type:s('منطقة صناعية وتنمية عمرانية','Industrial zone & urban development'),
+  o:s('تصوّر ثلاثي الأبعاد للمخطط العام للمنطقة الصناعية، بنسيج عمراني منظم وبنية تحتية متكاملة ومزيج متوازن من الاستعمالات الصناعية والتجارية والخدمية.','A 3D master plan of the industrial zone, with an organised urban fabric, integrated infrastructure and a balanced mix of industrial, commercial and service uses.'),
+  c:[{t:s('المخطط العام ثلاثي الأبعاد','3D master plan visualizations'),i:[2,3,4,5,6,7]}]},
  {id:'garden',g:'ud',pages:[35,36],y:'2023',
-  ar:{t:'مشروع جاردن كابيتال السكني',l:'العاصمة الإدارية، مصر',k:'تنمية سكنية · مخطط ثلاثي الأبعاد'},
-  en:{t:'Garden Capital Residential Development',l:'New Administrative Capital, Egypt',k:'Residential development · 3D master plan'}},
+  t:s('مشروع جاردن كابيتال السكني','Garden Capital Residential Development'),l:s('العاصمة الإدارية، مصر','New Administrative Capital, Egypt'),k:s('تنمية سكنية · مخطط ثلاثي الأبعاد','Residential development · 3D master plan'),
+  type:s('تنمية سكنية','Residential development'),
+  o:s('مخطط عام لتجمع سكني بشبكة شوارع منحنية ومسطحات خضراء ومائية تتخلل الأحياء، معروض بتصورات جوية ثلاثية الأبعاد.','A residential master plan with curving streets and green and water corridors running through the neighbourhoods, shown in 3D aerial views.'),
+  c:[{t:s('المخطط العام ثلاثي الأبعاد','3D master plan visualizations'),i:[2,3,4,5,6,7]}]},
  {id:'newcairo',g:'ud',pages:[37,38,39],y:'2023',
-  ar:{t:'منطقة متعددة الاستعمالات شمال محور المشير',l:'القاهرة الجديدة، مصر',k:'استعمالات مختلطة · بدائل تخطيطية'},
-  en:{t:'Mixed-Use District, North of El-Moshir Axis',l:'New Cairo, Egypt',k:'Mixed use · Planning alternatives'}},
+  t:s('منطقة متعددة الاستعمالات شمال محور المشير','Mixed-Use District, North of El-Moshir Axis'),l:s('القاهرة الجديدة، مصر','New Cairo, Egypt'),k:s('استعمالات مختلطة · بدائل تخطيطية','Mixed use · Planning alternatives'),
+  type:s('تنمية متعددة الاستعمالات','Mixed-use development'),
+  o:s('تصميم مقترح لمنطقة متعددة الاستعمالات يدرس بدائل تخطيطية تدمج الأحياء السكنية والأنشطة التجارية والخدمات والمحاور الخضراء في إطار عمراني مترابط.','A proposed mixed-use district exploring planning alternatives that integrate housing, commerce, services and green corridors within a connected urban framework.'),
+  c:[{t:s('البدائل التخطيطية','Planning alternatives'),d:s('ثلاثة بدائل: ربط الاستعمالات بالطرق، ثم إبراز المحاور الخضراء، ثم تنقيح المناطق وإمكانية الوصول.','Three options: uses and road links, then green corridors, then refined zones and access.'),i:[2,3,4]},{t:s('تصوّرات ثلاثية الأبعاد','3D master plan visualizations'),i:[5,6,7,8,9,10]}]},
  {id:'sakaka',g:'ud',pages:[40,41],y:'2023',
-  ar:{t:'مجمع فلل ملقا سكاكا',l:'سكاكا، السعودية',k:'تنمية سكنية · 50 فيلا'},
-  en:{t:'Malqa Sakaka Villas Community',l:'Sakaka, Saudi Arabia',k:'Residential development · 50 villas'}},
+  t:s('مجمع فلل ملقا سكاكا','Malqa Sakaka Villas Community'),l:s('سكاكا، السعودية','Sakaka, Saudi Arabia'),k:s('تنمية سكنية · 50 فيلا','Residential development · 50 villas'),
+  type:s('تنمية سكنية','Residential development'),
+  o:s('تصوّر ثلاثي الأبعاد لمجمع سكني من 50 فيلا بتصاميم معمارية معاصرة وشبكة شوارع منظمة ومساحات مفتوحة منسقة، بلقطات جوية وعلى مستوى الشارع.','A 3D visualization of a 50-villa community with contemporary architecture, an organised street network and landscaped open spaces, in aerial and street-level views.'),
+  c:[{t:s('المخطط والتصوّرات','Master plan & visualizations'),i:[2,3,4,5,6,7]}]},
  {id:'massif',g:'ud',pages:[42,43,44,45,46],y:'2024',
-  ar:{t:'أنسنة مركز خدمات حي المصيف',l:'الرياض، السعودية',k:'أنسنة · مركز خدمات حي'},
-  en:{t:'Humanizing Al-Massif District Services Center',l:'Riyadh, Saudi Arabia',k:'Humanization · District services'}},
+  t:s('أنسنة مركز خدمات حي المصيف','Humanizing Al-Massif District Services Center'),l:s('الرياض، السعودية','Riyadh, Saudi Arabia'),k:s('أنسنة · مركز خدمات حي','Humanization · District services'),
+  type:s('مركز خدمات حي','District services center'),role:s('التصميم العمراني والمخطط العام','Urban design & master planning'),
+  o:s('مركز خدمات على مستوى الحي يدمج الوظائف المدنية والمجتمعية والترفيهية والتجارية في بيئة عمرانية مترابطة، وينظم المرافق العامة والمساحات المفتوحة ومسارات المشاة والمواقف وعناصر الاستدامة في وجهة واحدة للحي.','A district-scale services center integrating civic, community, recreational and commercial functions, organising public facilities, open spaces, pedestrian routes, parking and sustainable features into one neighbourhood destination.'),
+  c:[{t:s('المخطط العام','Master plan visualization'),i:[2,3]},{t:s('المخطط العام ثلاثي الأبعاد','3D master plan'),i:[4,5,6,7,8]},{t:s('التجربة الإنسانية والتصميم العمراني','Human-centred urban design'),d:s('الفراغات المجتمعية والمسطحات الخضراء وقابلية المشي وسهولة الوصول.','Community spaces, greenery, walkability and accessibility.'),i:[9,10,11,12,13,14]},{t:s('القطاعات والتجربة المكانية','Sections & spatial experience'),i:[15,16,17,18]}]},
  {id:'cairo',g:'ud',pages:[47,48],y:'2023',
-  ar:{t:'الحفاظ على القاهرة التاريخية الجنوبية وتطويرها',l:'القاهرة، مصر',k:'حفاظ عمراني · إحياء الأحياء'},
-  en:{t:'Historic South Cairo Conservation & Development',l:'Cairo, Egypt',k:'Urban conservation · Regeneration'}}
+  t:s('الحفاظ على القاهرة التاريخية الجنوبية وتطويرها','Historic South Cairo Conservation & Development'),l:s('القاهرة، مصر','Cairo, Egypt'),k:s('حفاظ عمراني · إحياء الأحياء','Urban conservation · Regeneration'),
+  type:s('حفاظ عمراني وتطوير','Urban conservation & development'),
+  o:s('مقترح تصميم عمراني لمنطقة جنوب القاهرة التاريخية يحافظ على تراثها المعماري، ويحسّن النسيج العمراني والفراغات العامة وشبكات المشاة، ليوازن بين الحفاظ والتطوير.','An urban design proposal for historic South Cairo that conserves its architectural heritage while improving the urban fabric, public spaces and pedestrian networks, balancing preservation and development.'),
+  c:[{t:s('المخطط العام والتجربة العمرانية','Master plan & urban experience'),i:[2,3,4,5,6,7]}]}
 ];
-const ALL={id:'all',pages:Array.from({length:49},(_,i)=>i+1),y:'2026',ar:{t:'البورتفوليو كاملاً',l:'49 لوحة'},en:{t:'Full portfolio',l:'49 boards'}};
+const ALL={id:'all',pages:Array.from({length:49},(_,i)=>i+1),t:s('البورتفوليو كاملاً','Full portfolio'),l:s('49 لوحة','49 boards')};
 const EX=[
  {ar:['التخطيط العمراني','التخطيط الاستراتيجي','المخططات العامة','مراجعة المخططات','الأنظمة والسياسات'],en:['Urban planning','Strategic planning','Master planning','Plan review','Regulatory & policy']},
  {ar:['التصميم العمراني','التنمية العمرانية','الفراغات العامة','الاستعمالات المختلطة','الدراسات العمرانية'],en:['Urban design','Urban development','Public realm','Mixed-use planning','Urban studies']},
@@ -282,77 +387,116 @@ const EX=[
 ];
 const T=[{g:'all',ar:'الكل',en:'All'},{g:'up',ar:'تخطيط عمراني',en:'Urban planning'},{g:'ud',ar:'تصميم عمراني',en:'Urban design'}];
 const $=i=>document.getElementById(i);
-let lang='ar',grp='all',cur=null,idx=0;
-try{lang=localStorage.getItem('hy-lang')||'ar'}catch(e){}
+const n2=n=>String(n).padStart(2,'0');
+const img=(p,i)=>`img/p/${p.id}/${n2(i)}.webp`, th=(p,i)=>`img/p/${p.id}/t/${n2(i)}.webp`;
+let lang='ar',grp='all',proj=null,mode='story',vItems=[],idx=0;
+try{lang=localStorage.getItem('hy-lang')||'ar';mode=localStorage.getItem('hy-mode')||'story'}catch(e){}
+const L=o=>o?o[lang]:'';
 
-function tabs(){
-  $('tabs').innerHTML=T.map(t=>`<button class="tab" role="tab" type="button" data-g="${t.g}" aria-selected="${t.g===grp}">${t[lang]} <small>${t.g==='all'?P.length:P.filter(p=>p.g===t.g).length}</small></button>`).join('');
-}
+function tabs(){$('tabs').innerHTML=T.map(t=>`<button class="tab" role="tab" type="button" data-g="${t.g}" aria-selected="${t.g===grp}">${t[lang]} <small>${t.g==='all'?P.length:P.filter(p=>p.g===t.g).length}</small></button>`).join('')}
 function grid(){
   $('grid').innerHTML=P.filter(p=>grp==='all'||p.g===grp).map(p=>`<button class="card" type="button" data-id="${p.id}">
     <figure><img src="img/c-${p.id}.webp" alt="" loading="lazy"></figure>
-    <div class="b"><span class="k">${p[lang].k}</span><h3>${p[lang].t}</h3>
-    <div class="m"><span>${p[lang].l}</span><b>${p.y}</b></div></div></button>`).join('');
+    <div class="b"><span class="k">${L(p.k)}</span><h3>${L(p.t)}</h3>
+    <div class="m"><span>${L(p.l)}</span><b>${p.y}</b></div></div></button>`).join('');
 }
-function ex(){
-  $('ex').innerHTML=EX.map(e=>`<div><h3>${e[lang][0]}</h3><ul>${e[lang].slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+function ex(){$('ex').innerHTML=EX.map(e=>`<div><h3>${e[lang][0]}</h3><ul>${e[lang].slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+
+/* ---------- project page ---------- */
+const lbl={loc:s('الموقع','Location'),type:s('نوع المشروع','Project type'),year:s('الفترة','Period'),role:s('الدور','Role'),
+  imgs:s('صورة','images'),boards:s('لوحة من البورتفوليو','portfolio boards'),open:s('اضغط على أي لوحة لعرضها بالحجم الكامل والتكبير.','Click any board to view it full size and zoom in.'),
+  prev:s('المشروع السابق','Previous project'),next:s('المشروع التالي','Next project')};
+function fig(p,i,cls=''){const [w,h]=D[p.id][i-1];return `<figure class="${cls}" data-i="${i}"><img src="${img(p,i)}" alt="" loading="lazy" width="${w}" height="${h}"></figure>`}
+function story(p){
+  const f=[[lbl.loc,L(p.l)],[lbl.type,L(p.type)],[lbl.year,p.y]];if(p.role)f.push([lbl.role,L(p.role)]);
+  return `<div class="ph"><div><span class="k">${L(p.k)}</span><h1>${L(p.t)}</h1><p>${L(p.o)}</p>
+    <div class="facts">${f.map(([a,b])=>`<div><small>${L(a)}</small><b>${b}</b></div>`).join('')}</div></div>
+    <img src="${img(p,1)}" alt="" data-i="1"></div>`+
+  p.c.map((c,k)=>`<section class="chap"><h3><span>${n2(k+1)}</span>${L(c.t)}</h3>${c.d?`<p>${L(c.d)}</p>`:''}
+    <div class="sg">${c.i.map((i,j)=>{const [w,h]=D[p.id][i-1];const big=w>=1200,wide=c.i.length===1||(big&&w/h>1.45)||(big&&c.i.length%2===1&&j===0);return fig(p,i,wide?'w':'')}).join('')}</div></section>`).join('');
 }
-function setLang(l){
-  lang=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
-  try{localStorage.setItem('hy-lang',l)}catch(e){}
-  tabs();grid();ex();if(cur)head();
+function gallery(p){
+  return `<p class="note">${D[p.id].length} ${L(lbl.imgs)}</p><div class="mas">${D[p.id].map((_,k)=>`<figure data-i="${k+1}"><img src="${th(p,k+1)}" alt="" loading="lazy" width="${D[p.id][k][0]}" height="${D[p.id][k][1]}"></figure>`).join('')}</div>`;
 }
-const n2=n=>String(n).padStart(2,'0');
-function head(){$('vt').innerHTML=`${cur[lang].t}<small>${cur[lang].l}${cur.id==='all'?'':' · '+cur.y}</small>`}
-function open(p,push=true){
-  cur=p;idx=0;head();
-  $('track').innerHTML=p.pages.map(n=>`<div class="slide"><img src="img/s/${n2(n)}.webp" alt="" ${n===p.pages[0]?'':'loading="lazy"'}></div>`).join('');
-  $('thumbs').innerHTML=p.pages.map((n,i)=>`<button type="button" data-i="${i}" aria-label="${i+1}"><img src="img/t/${n2(n)}.webp" alt="" loading="lazy"></button>`).join('');
-  $('vw').classList.add('on');document.body.style.overflow='hidden';
-  $('track').scrollLeft=0;mark();
+function boards(p){
+  return `<p class="note">${p.pages.length} ${L(lbl.boards)} — ${L(lbl.open)}</p><div class="bd">${p.pages.map((n,k)=>`<button type="button" data-b="${k}"><img src="img/s/${n2(n)}.webp" alt="" loading="lazy"><span>${n2(k+1)} / ${n2(p.pages.length)}</span></button>`).join('')}</div>`;
+}
+function renderProj(){
+  const p=proj;$('pt').textContent=L(p.t);
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  const k=P.indexOf(p),a=P[(k-1+P.length)%P.length],b=P[(k+1)%P.length];
+  $('pbody').innerHTML=(mode==='story'?story(p):mode==='gallery'?gallery(p):boards(p))+
+    `<div class="pnext"><button type="button" data-go="${a.id}"><small>${L(lbl.prev)}</small><b>${L(a.t)}</b></button><button type="button" class="nx" data-go="${b.id}"><small>${L(lbl.next)}</small><b>${L(b.t)}</b></button></div>`;
+}
+function openProj(p,push=true){
+  proj=p;renderProj();$('pj').classList.add('on');$('pj').scrollTop=0;document.body.style.overflow='hidden';
   if(push&&location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
+  $('pback').focus({preventScroll:true});
+}
+function closeProj(){$('pj').classList.remove('on');document.body.style.overflow='';proj=null;history.replaceState(null,'','#projects')}
+function setMode(m){mode=m;try{localStorage.setItem('hy-mode',m)}catch(e){}renderProj();$('pj').scrollTop=0}
+
+/* ---------- full-screen viewer ---------- */
+function openViewer(title,sub,items,start=0){
+  vItems=items;idx=start;
+  $('vt').innerHTML='';$('vt').append(title);const sm=document.createElement('small');sm.textContent=sub;$('vt').append(sm);
+  $('track').innerHTML=items.map((it,k)=>`<div class="slide"><img src="${it.src}" alt="" ${Math.abs(k-start)<2?'':'loading="lazy"'}></div>`).join('');
+  $('thumbs').innerHTML=items.map((it,k)=>`<button type="button" data-i="${k}" aria-label="${k+1}"><img src="${it.th}" alt="" loading="lazy"></button>`).join('');
+  $('vw').classList.add('on');document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{$('track').children[start].scrollIntoView({inline:'center',block:'nearest'});mark()});
   $('vx').focus();
 }
-function close(){
-  $('vw').classList.remove('on');$('zoom').classList.remove('on');document.body.style.overflow='';cur=null;
-  if(location.hash&&location.hash!=='#projects')history.replaceState(null,'','#projects');
-}
-function go(i){
-  if(!cur)return;idx=Math.max(0,Math.min(cur.pages.length-1,i));
-  $('track').children[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});mark();
-}
+function closeViewer(){$('vw').classList.remove('on');$('zoom').classList.remove('on');if(!proj){document.body.style.overflow='';if(location.hash==='#portfolio')history.replaceState(null,'','#top')}}
+function go(i){idx=Math.max(0,Math.min(vItems.length-1,i));$('track').children[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});mark()}
 function mark(){
-  $('vc').textContent=`${idx+1} / ${cur.pages.length}`;
+  $('vc').textContent=`${idx+1} / ${vItems.length}`;
   [...$('thumbs').children].forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx)b.scrollIntoView({inline:'nearest',block:'nearest'})});
 }
 let st;
-$('track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('track');const i=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);if(cur&&i!==idx){idx=i;mark()}},80)});
-function zoom(){
-  const z=$('zoom');$('zimg').src=`img/s/${n2(cur.pages[idx])}.webp`;z.classList.add('on');
-  requestAnimationFrame(()=>{z.scrollLeft=(z.scrollWidth-z.clientWidth)/2*(document.dir==='rtl'?-1:1);z.scrollTop=(z.scrollHeight-z.clientHeight)/2});
-}
+$('track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('track');const i=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);if(i!==idx&&vItems[i]){idx=i;mark()}},80)});
+function zoom(){const z=$('zoom');$('zimg').src=vItems[idx].src;z.classList.add('on');requestAnimationFrame(()=>{z.scrollLeft=(z.scrollWidth-z.clientWidth)/2*(rtl()?-1:1);z.scrollTop=(z.scrollHeight-z.clientHeight)/2})}
 const rtl=()=>document.documentElement.dir==='rtl';
+const imgItems=p=>D[p.id].map((_,k)=>({src:img(p,k+1),th:th(p,k+1)}));
+const boardItems=p=>p.pages.map(n=>({src:`img/s/${n2(n)}.webp`,th:`img/t/${n2(n)}.webp`}));
+
+function setLang(l){
+  lang=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  try{localStorage.setItem('hy-lang',l)}catch(e){}
+  tabs();grid();ex();if(proj)renderProj();
+}
+
+/* ---------- events ---------- */
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){grp=b.dataset.g;tabs();grid()}});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(P.find(p=>p.id===b.dataset.id))});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openProj(P.find(p=>p.id===b.dataset.id))});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('pbody').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){openProj(P.find(p=>p.id===g.dataset.go));return}
+  const b=e.target.closest('[data-b]');if(b){openViewer(L(proj.t),L(proj.l),boardItems(proj),+b.dataset.b);return}
+  const f=e.target.closest('[data-i]');if(f)openViewer(L(proj.t),L(proj.l),imgItems(proj),+f.dataset.i-1);
+});
+$('pback').onclick=closeProj;
+$('pprev').onclick=()=>{const k=P.indexOf(proj);openProj(P[(k-1+P.length)%P.length])};
+$('pnext').onclick=()=>{const k=P.indexOf(proj);openProj(P[(k+1)%P.length])};
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 $('track').addEventListener('click',e=>{if(e.target.tagName==='IMG')zoom()});
 $('vp').onclick=()=>go(idx-1);$('vn').onclick=()=>go(idx+1);
-$('vx').onclick=close;$('vz').onclick=zoom;$('zx').onclick=()=>$('zoom').classList.remove('on');
-$('openAll').onclick=()=>open(ALL);
+$('vx').onclick=closeViewer;$('vz').onclick=zoom;$('zx').onclick=()=>$('zoom').classList.remove('on');
+$('openAll').onclick=()=>openViewer(L(ALL.t),L(ALL.l),boardItems(ALL),0);
 $('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
 addEventListener('keydown',e=>{
   if($('zoom').classList.contains('on')){if(e.key==='Escape')$('zoom').classList.remove('on');return}
-  if(!cur)return;
-  if(e.key==='Escape')close();
-  else if(e.key==='ArrowRight')go(idx+(rtl()?-1:1));
-  else if(e.key==='ArrowLeft')go(idx+(rtl()?1:-1));
+  if($('vw').classList.contains('on')){
+    if(e.key==='Escape')closeViewer();
+    else if(e.key==='ArrowRight')go(idx+(rtl()?-1:1));
+    else if(e.key==='ArrowLeft')go(idx+(rtl()?1:-1));
+    return}
+  if(proj&&e.key==='Escape')closeProj();
 });
-// drag to pan in zoom
 {let d=null;const z=$('zoom');
  z.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d={x:e.clientX,y:e.clientY,l:z.scrollLeft,t:z.scrollTop};z.style.cursor='grabbing'});
  addEventListener('pointermove',e=>{if(d){z.scrollLeft=d.l-(e.clientX-d.x);z.scrollTop=d.t-(e.clientY-d.y)}});
  addEventListener('pointerup',()=>{d=null;z.style.cursor=''});}
-function route(){const h=location.hash.slice(1);const p=P.find(x=>x.id===h)||(h==='portfolio'?ALL:null);if(p)open(p,false)}
+function route(){const h=location.hash.slice(1);const p=P.find(x=>x.id===h);if(p)openProj(p,false);else if(h==='portfolio')openViewer(L(ALL.t),L(ALL.l),boardItems(ALL),0)}
 addEventListener('hashchange',route);
 setLang(lang);route();
 }
