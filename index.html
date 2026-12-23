@@ -462,7 +462,7 @@ const boardItems=p=>p.pages.map(n=>({src:`img/s/${n2(n)}.webp`,th:`img/t/${n2(n)
 function setLang(l){
   lang=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
   try{localStorage.setItem('hy-lang',l)}catch(e){}
-  tabs();grid();ex();if(proj)renderProj();
+  tabs();grid();ex();if(proj)renderProj();dispatchEvent(new Event('hy-lang'));
 }
 
 /* ---------- events ---------- */
@@ -498,8 +498,8 @@ addEventListener('keydown',e=>{
  addEventListener('pointerup',()=>{d=null;z.style.cursor=''});}
 function route(){const h=location.hash.slice(1);const p=P.find(x=>x.id===h);if(p)openProj(p,false);else if(h==='portfolio')openViewer(L(ALL.t),L(ALL.l),boardItems(ALL),0)}
 addEventListener('hashchange',route);
-setLang(lang);route();
+window.HY={openViewer};setLang(lang);route();
 }
 </script>
-</body>
+<script src="behance.js"></script></body>
 </html>
