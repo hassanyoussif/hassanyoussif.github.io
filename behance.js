@@ -55,14 +55,14 @@ document.body.insertAdjacentHTML('beforeend',`<div class="pj" id="bh-pj" role="d
   <div class="pn"><button class="ib" type="button" id="bh-prev" aria-label="Previous"><span class="flip">‹</span></button><button class="ib" type="button" id="bh-next" aria-label="Next"><span class="flip">›</span></button></div></div></div>
   <div class="wrap" id="bh-body"></div></div>`);
 // nav link
-document.querySelector('.nav a[href="#expertise"]')?.insertAdjacentHTML('beforebegin','<a href="#behance">Behance</a>');
+document.querySelector('.nav a[href="#services"]')?.insertAdjacentHTML('beforebegin','<a href="#behance">Behance</a>');
 
 const list=()=>B.filter(p=>grp==='all'||p.g===grp);
 function render(){
   $('bh-h').textContent=L(T.h);$('bh-lead').textContent=L(T.lead);
   $('bh-tabs').innerHTML=G.map(t=>`<button class="tab" role="tab" type="button" data-g="${t.g}" aria-selected="${t.g===grp}">${esc(L(t.l))} <small>${t.g==='all'?B.length:B.filter(p=>p.g===t.g).length}</small></button>`).join('');
   const ls=list();
-  $('bh-grid').innerHTML=ls.slice(0,shown).map(p=>`<button class="bh-card" type="button" data-id="${p.id}"><figure><img src="${esc(cover(p))}" alt="" loading="lazy"></figure>
+  $('bh-grid').innerHTML=ls.slice(0,shown).map(p=>`<button class="bh-card" type="button" data-id="${p.id}"><figure><img src="${esc(cover(p))}" alt="${esc(p.n)}" loading="lazy" width="808" height="632"></figure>
     <div class="b"><h3>${esc(p.n)}</h3><div class="m"><span>${esc(p.i.length)} ${esc(L(T.imgs))}</span><span>${esc(p.y)}</span></div></div></button>`).join('');
   $('bh-more').innerHTML=ls.length>shown?`<button type="button" id="bh-mb">${esc(L(T.more))} (${ls.length-shown})</button>`:'';
   if(cur)renderProj();
@@ -74,7 +74,7 @@ function renderProj(){
     <a class="bh-link" href="https://www.behance.net/gallery/${p.id}" target="_blank" rel="noopener">${esc(L(T.open))} ↗</a></div>
     <div class="mas">${p.i.map((x,k)=>`<figure data-k="${k}"><img src="${esc(thumb(p,x[0]))}" alt="" loading="lazy" width="${x[1]}" height="${x[2]}"></figure>`).join('')}</div>`;
 }
-function open(p,push=true){cur=p;renderProj();$('bh-pj').classList.add('on');$('bh-pj').scrollTop=0;document.body.style.overflow='hidden';if(push)history.replaceState(null,'','#b-'+p.id);$('bh-back').focus({preventScroll:true})}
+function open(p,push=true){cur=p;renderProj();window.hyTrack&&hyTrack('behance-view',{project:p.n});$('bh-pj').classList.add('on');$('bh-pj').scrollTop=0;document.body.style.overflow='hidden';if(push)history.replaceState(null,'','#b-'+p.id);$('bh-back').focus({preventScroll:true})}
 function close(){$('bh-pj').classList.remove('on');document.body.style.overflow='';cur=null;history.replaceState(null,'','#behance')}
 function step(d){const ls=list().length?list():B;let k=ls.indexOf(cur);if(k<0)k=0;open(ls[(k+d+ls.length)%ls.length])}
 

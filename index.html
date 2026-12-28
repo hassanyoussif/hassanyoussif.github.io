@@ -3,7 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hassan Youssif — Portfolio</title>
+<title>حسن يوسف | مهندس تخطيط عمراني أول — Hassan Youssif, Urban Planner</title>
+<meta name="description" content="بورتفوليو المهندس حسن يوسف، مهندس تخطيط عمراني أول في المدينة المنورة: مخططات عامة وتصميم عمراني، إظهار ثلاثي الأبعاد، واجهات فلل، لاندسكيب ومسابح، وخرائط GIS. أكثر من 7 سنوات في السعودية ومصر وعُمان.">
+<meta name="author" content="Hassan Youssif">
+<meta name="theme-color" content="#141817">
+<link rel="canonical" href="https://hassanyoussif.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hassan Youssif">
+<meta property="og:url" content="https://hassanyoussif.github.io/">
+<meta property="og:title" content="حسن يوسف | مهندس تخطيط عمراني أول — Hassan Youssif">
+<meta property="og:description" content="مخططات عامة وتصميم عمراني، إظهار ثلاثي الأبعاد، واجهات فلل، لاندسكيب، وخرائط GIS. Urban planning & design portfolio, Madinah, Saudi Arabia.">
+<meta property="og:image" content="https://hassanyoussif.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hassanyoussif.github.io/img/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hassan Youssif","alternateName":"حسن يوسف","jobTitle":"Senior Urban Planning Engineer","url":"https://hassanyoussif.github.io/","image":"https://hassanyoussif.github.io/img/portrait.webp","address":{"@type":"PostalAddress","addressLocality":"Madinah","addressCountry":"SA"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Al-Azhar University"},"knowsAbout":["Urban planning","Urban design","Masterplanning","GIS","Architectural visualization","Landscape design"],"sameAs":["https://www.linkedin.com/in/hassan-youssif","https://www.behance.net/hassanyoussif119","https://www.upwork.com/freelancers/~0165591a69522065c5"]}</script>
+<script>
+/* Private visitor statistics (Umami Cloud). Only the site owner sees the dashboard at cloud.umami.is.
+   Paste the Website ID from Umami below. While it is empty, nothing is loaded or sent. */
+{const UMAMI_ID='';
+ /* Open the site once with ?me to stop counting your own visits on that browser, ?me=off to count them again. */
+ try{const q=new URLSearchParams(location.search);if(q.has('me')){if(q.get('me')==='off')localStorage.removeItem('umami.disabled');else localStorage.setItem('umami.disabled','1');q.delete('me');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}}catch(e){}
+ window.hyTrack=(n,d)=>{try{window.umami&&window.umami.track(n,d)}catch(e){}};
+ if(UMAMI_ID){const t=document.createElement('script');t.defer=true;t.src='https://cloud.umami.is/script.js';t.dataset.websiteId=UMAMI_ID;t.dataset.domains='hassanyoussif.github.io';document.head.appendChild(t)}}
+</script>
 <meta name="claude:search" content="An interactive online portfolio for a senior urban planning engineer, with a hero, expertise, and project cards filtered by urban planning and urban design. Clicking a project opens a full-screen slide viewer with thumbnails, arrows, keyboard and zoom. Bilingual Arabic and English with a language switch; monochrome greys with deep green and gold accents, like an architect's portfolio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,19 +65,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav a:hover{background:var(--bg2);color:var(--ink)}
 .lang{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:40px;padding:0 16px;font-weight:600}
 .cta{background:var(--ink);color:var(--bg);text-decoration:none;border-radius:99px;padding:10px 18px;font-weight:600;font-size:15px}
-@media(max-width:760px){.nav{display:none}}
+.mb{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);place-items:center;flex:none}
+.mb svg{width:20px;height:20px}
+.mnav{border-top:1px solid var(--line);background:var(--bg);padding:8px clamp(16px,4vw,40px) 14px;display:grid;gap:2px}
+.mnav[hidden]{display:none}
+.mnav a{text-decoration:none;padding:12px 6px;border-bottom:1px solid var(--line);font-weight:600}
+.mnav a:last-child{border-bottom:0}
+@media(max-width:760px){.nav{display:none}.mb{display:grid}.top .wrap{gap:10px}.cta{padding:9px 14px}}
+@media(max-width:380px){.lang{padding:0 12px}.cta{display:none}}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">HASSAN <b>YOUSSIF</b></a>
   <nav class="nav">
     <a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a>
+    <a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
     <a href="#expertise"><span class="ar">الخبرات</span><span class="en">Expertise</span></a>
     <a href="#about"><span class="ar">نبذة</span><span class="en">About</span></a>
     <a href="#reviews"><span class="ar">آراء العملاء</span><span class="en">Reviews</span></a>
   </nav>
   <button class="lang" id="lang" type="button"><span class="ar">EN</span><span class="en">عربي</span></button>
   <a class="cta" href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
-</div></header>
+  <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+<nav class="mnav" id="mnav" hidden></nav></header>
 
 <style>
 .hero{position:relative;background:#f6f6f4;color:#141817;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -131,6 +168,72 @@ html[dir=rtl] .name{text-align:right}
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.svs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sv:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.1);border-color:var(--gold)}
+.sv-i{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--bg2);color:var(--green)}
+.sv h3{font-size:20px;line-height:1.3;font-weight:700}
+.sv p{margin:0;color:var(--mut);font-size:15px}
+.sv ul{margin:4px 0 8px;padding:0;list-style:none;font-size:14px}
+.sv li{padding:6px 0;border-top:1px solid var(--line);display:flex;gap:8px}
+.sv li::before{content:"✓";color:var(--gold);font-weight:700}
+.sv-b{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;min-height:46px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.sv-b:hover{background:var(--green)}
+.how{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.how li{display:flex;gap:14px;align-items:flex-start;border-top:2px solid var(--gold);padding-top:16px}
+.how b{font:800 22px/1 Montserrat,sans-serif;color:var(--gold)}
+.how h4{margin:0 0 4px;font-size:17px}
+.how p{margin:0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.how{grid-template-columns:1fr}}
+.sv-note{color:var(--mut);font-size:15px;margin:28px 0 0}
+.sv-note a{color:var(--green);font-weight:600}
+</style>
+<section class="sec" id="services"><div class="wrap">
+  <div class="head"><div><h2><span class="ar">الخدمات</span><span class="en">Services</span></h2>
+  <p class="lead"><span class="ar">خدمات تصميم وتخطيط للأفراد والمطورين والمكاتب الهندسية، داخل السعودية وخارجها عن بُعد.</span><span class="en">Design and planning services for individuals, developers and engineering offices, in Saudi Arabia and remotely worldwide.</span></p></div></div>
+  <div class="svs">
+    <article class="sv">
+      <svg class="sv-i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V7l7-4 7 4v10M7 17v-5h6v5M3 17h14"/></svg>
+      <h3><span class="ar">المخطط العام والتصميم العمراني</span><span class="en">Masterplanning & urban design</span></h3>
+      <p><span class="ar">مخططات عامة للمجمعات والأحياء السكنية ومراكز الخدمات والمناطق متعددة الاستعمالات، من الفكرة لحد المخطط النهائي.</span><span class="en">Masterplans for residential communities, district centres and mixed-use areas, from the first concept to the final layout.</span></p>
+      <ul class="ar"><li>دراسة الموقع والتحليل</li><li>توزيع الاستعمالات وشبكة الطرق</li><li>الفراغات العامة ومسارات المشاة</li><li>لوحات عرض جاهزة</li></ul><ul class="en"><li>Site study & analysis</li><li>Land use & street network</li><li>Public spaces & walkability</li><li>Presentation boards</li></ul>
+      <a class="sv-b ar" data-sv="ud" href="https://wa.me/966575403973?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener">اطلب الخدمة</a><a class="sv-b en" data-sv="ud" href="https://wa.me/966575403973?text=Hello%20Eng.%20Hassan%2C%20I%20need%3A%20Masterplanning%20%26%20urban%20design" target="_blank" rel="noopener">Request this service</a>
+    </article>
+    <article class="sv">
+      <svg class="sv-i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l5-6 4 4 3-3 4 5M2 4h16v12H2z"/></svg>
+      <h3><span class="ar">إظهار المخططات العامة ثلاثي الأبعاد</span><span class="en">Masterplan 3D rendering</span></h3>
+      <p><span class="ar">تحويل المخطط إلى لقطات جوية وأرضية واقعية تقنع المستثمر والجهة المالكة.</span><span class="en">Turning your plan into realistic aerial and street-level views that convince investors and owners.</span></p>
+      <ul class="ar"><li>لقطات جوية بزاوية عين الطائر</li><li>لقطات على مستوى الشارع</li><li>لوحات تسويقية</li><li>مخططات ملونة 2D</li></ul><ul class="en"><li>Bird’s-eye aerial views</li><li>Street-level views</li><li>Marketing boards</li><li>Coloured 2D plans</li></ul>
+      <a class="sv-b ar" data-sv="rd" href="https://wa.me/966575403973?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%A5%D8%B8%D9%87%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%20%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF" target="_blank" rel="noopener">اطلب الخدمة</a><a class="sv-b en" data-sv="rd" href="https://wa.me/966575403973?text=Hello%20Eng.%20Hassan%2C%20I%20need%3A%20Masterplan%203D%20rendering" target="_blank" rel="noopener">Request this service</a>
+    </article>
+    <article class="sv">
+      <svg class="sv-i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V8l7-5 7 5v9H3zM8 17v-5h4v5"/></svg>
+      <h3><span class="ar">تصميم واجهات الفلل</span><span class="en">Villa facade design</span></h3>
+      <p><span class="ar">واجهات حديثة وكلاسيكية ونجدية، وتجديد الواجهات القائمة مع مقارنة قبل وبعد.</span><span class="en">Modern, classic and Najdi facades, plus renovation of existing facades with before-and-after views.</span></p>
+      <ul class="ar"><li>فكرة الواجهة والخامات</li><li>رندر واقعي نهاري وليلي</li><li>دراسة الإضاءة</li><li>الأسوار والمداخل</li></ul><ul class="en"><li>Facade concept & materials</li><li>Day and night renders</li><li>Lighting study</li><li>Fences & entrances</li></ul>
+      <a class="sv-b ar" data-sv="vf" href="https://wa.me/966575403973?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%84%D9%84" target="_blank" rel="noopener">اطلب الخدمة</a><a class="sv-b en" data-sv="vf" href="https://wa.me/966575403973?text=Hello%20Eng.%20Hassan%2C%20I%20need%3A%20Villa%20facade%20design" target="_blank" rel="noopener">Request this service</a>
+    </article>
+    <article class="sv">
+      <svg class="sv-i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 3c4 3 4 8 0 11-4-3-4-8 0-11zM10 14v4M4 18h12"/></svg>
+      <h3><span class="ar">اللاندسكيب والمسابح</span><span class="en">Landscape & pools</span></h3>
+      <p><span class="ar">تصميم الحدائق والأحواش والمسابح والجلسات الخارجية بما يناسب المساحة والاستخدام اليومي.</span><span class="en">Gardens, courtyards, pools and outdoor seating designed around your space and daily use.</span></p>
+      <ul class="ar"><li>مخطط اللاندسكيب</li><li>المسبح والجلسات والبرجولات</li><li>اختيار النباتات والأرضيات</li><li>رندر ثلاثي الأبعاد</li></ul><ul class="en"><li>Landscape plan</li><li>Pool, seating & pergolas</li><li>Planting & paving</li><li>3D renders</li></ul>
+      <a class="sv-b ar" data-sv="ls" href="https://wa.me/966575403973?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%A7%D9%84%D9%84%D8%A7%D9%86%D8%AF%D8%B3%D9%83%D9%8A%D8%A8%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D8%AD" target="_blank" rel="noopener">اطلب الخدمة</a><a class="sv-b en" data-sv="ls" href="https://wa.me/966575403973?text=Hello%20Eng.%20Hassan%2C%20I%20need%3A%20Landscape%20%26%20pools" target="_blank" rel="noopener">Request this service</a>
+    </article>
+    <article class="sv">
+      <svg class="sv-i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 18s6-5.5 6-10a6 6 0 1 0-12 0c0 4.5 6 10 6 10zM10 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+      <h3><span class="ar">خرائط ونظم المعلومات الجغرافية GIS</span><span class="en">GIS mapping</span></h3>
+      <p><span class="ar">خرائط تحليلية وتحليل مكاني وتجهيز البيانات المكانية بشكل دقيق ومنظم.</span><span class="en">Analytical maps, spatial analysis and clean, well-organised spatial data.</span></p>
+      <ul class="ar"><li>خرائط استعمالات الأراضي</li><li>التحليل المكاني</li><li>تجهيز وتنظيف البيانات</li><li>خرائط جاهزة للطباعة والعرض</li></ul><ul class="en"><li>Land-use maps</li><li>Spatial analysis</li><li>Data preparation & cleaning</li><li>Print-ready maps</li></ul>
+      <a class="sv-b ar" data-sv="gis" href="https://wa.me/966575403973?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D9%88%D9%86%D8%B8%D9%85%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20GIS" target="_blank" rel="noopener">اطلب الخدمة</a><a class="sv-b en" data-sv="gis" href="https://wa.me/966575403973?text=Hello%20Eng.%20Hassan%2C%20I%20need%3A%20GIS%20mapping" target="_blank" rel="noopener">Request this service</a>
+    </article>
+  </div>
+  <ol class="how"><li><b>01</b><div><h4><span class="ar">تواصل معايا</span><span class="en">Get in touch</span></h4><p><span class="ar">ابعتلي فكرتك والموقع والمساحة على واتساب أو الإيميل.</span><span class="en">Send your idea, site and area by WhatsApp or email.</span></p></div></li><li><b>02</b><div><h4><span class="ar">عرض واضح</span><span class="en">A clear offer</span></h4><p><span class="ar">أحدد المطلوب والمدة والتكلفة قبل ما نبدأ.</span><span class="en">I confirm the scope, timeline and fee before we start.</span></p></div></li><li><b>03</b><div><h4><span class="ar">التصميم والتعديلات</span><span class="en">Design & revisions</span></h4><p><span class="ar">أشاركك المراحل وأعدّل لحد ما يوافق رؤيتك.</span><span class="en">I share each stage and revise until it matches your vision.</span></p></div></li><li><b>04</b><div><h4><span class="ar">التسليم</span><span class="en">Delivery</span></h4><p><span class="ar">تستلم الملفات النهائية بالصيغ اللي تحتاجها.</span><span class="en">You receive the final files in the formats you need.</span></p></div></li></ol>
+  <p class="sv-note"><span class="ar">تقدر كمان تطلب الخدمات من حسابي على <a href="https://www.behance.net/hassanyoussif119" target="_blank" rel="noopener" data-c="behance">Behance</a> أو <a href="https://www.upwork.com/freelancers/~0165591a69522065c5" target="_blank" rel="noopener" data-c="upwork">Upwork</a>.</span><span class="en">You can also hire me through <a href="https://www.behance.net/hassanyoussif119" target="_blank" rel="noopener" data-c="behance">Behance</a> or <a href="https://www.upwork.com/freelancers/~0165591a69522065c5" target="_blank" rel="noopener" data-c="upwork">Upwork</a>.</span></p>
 </div></section>
 
 <style>
@@ -229,18 +332,26 @@ html[dir=rtl] .name{text-align:right}
 .cl b{font:600 15px Montserrat,sans-serif;direction:ltr;display:block;overflow-wrap:anywhere;text-align:start}
 html[dir=rtl] .cl b{text-align:right}
 footer{background:var(--dark);color:#7d8482;font-size:13px;border-top:1px solid #2b3130;padding:20px 0}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.ft nav{display:flex;flex-wrap:wrap;gap:16px}
+.ft a{text-decoration:none}.ft a:hover{color:#cfae67}
+.waf{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:30;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.waf svg{width:28px;height:28px}
+body[style*="overflow: hidden"] .waf{display:none}
 </style>
 <section class="sec contact" id="contact"><div class="wrap">
   <h2><span class="ar">لنعمل معاً</span><span class="en">Let’s work together</span></h2>
   <div class="cl">
-    <a href="mailto:hassanyoussif95@gmail.com"><small><span class="ar">البريد الإلكتروني</span><span class="en">Email</span></small><b>hassanyoussif95@gmail.com</b></a>
-    <a href="https://wa.me/966575403973"><small><span class="ar">واتساب / هاتف</span><span class="en">WhatsApp / Phone</span></small><b>+966 575 403 973</b></a>
-    <a href="https://www.linkedin.com/in/hassan-youssif"><small>LinkedIn</small><b>in/hassan-youssif</b></a>
-    <a href="https://www.behance.net/hassanyoussif119"><small>Behance</small><b>hassanyoussif119</b></a>
+    <a href="mailto:hassanyoussif95@gmail.com" data-c="email"><small><span class="ar">البريد الإلكتروني</span><span class="en">Email</span></small><b>hassanyoussif95@gmail.com</b></a>
+    <a href="https://wa.me/966575403973" target="_blank" rel="noopener" data-c="whatsapp"><small><span class="ar">واتساب / هاتف</span><span class="en">WhatsApp / Phone</span></small><b>+966 575 403 973</b></a>
+    <a href="https://www.linkedin.com/in/hassan-youssif" target="_blank" rel="noopener" data-c="linkedin"><small>LinkedIn</small><b>in/hassan-youssif</b></a>
+    <a href="https://www.behance.net/hassanyoussif119" target="_blank" rel="noopener" data-c="behance"><small>Behance</small><b>hassanyoussif119</b></a>
+    <a href="https://www.upwork.com/freelancers/~0165591a69522065c5" target="_blank" rel="noopener" data-c="upwork"><small>Upwork</small><b>Hassan Youssif</b></a>
     <div><small><span class="ar">الموقع</span><span class="en">Location</span></small><b><span class="ar">المدينة المنورة، السعودية</span><span class="en">Madinah, Saudi Arabia</span></b></div>
   </div>
 </div></section>
-<footer><div class="wrap">© 2026 Hassan Youssif</div></footer>
+<footer><div class="wrap ft"><span>© 2026 Hassan Youssif</span><nav><a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a><a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a><a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a><a href="#top"><span class="ar">للأعلى ↑</span><span class="en">Top ↑</span></a></nav></div></footer>
+<a class="waf" href="https://wa.me/966575403973" target="_blank" rel="noopener" data-c="whatsapp-float" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
 
 <style>
@@ -451,7 +562,7 @@ const L=o=>o?o[lang]:'';
 function tabs(){$('tabs').innerHTML=T.map(t=>`<button class="tab" role="tab" type="button" data-g="${t.g}" aria-selected="${t.g===grp}">${t[lang]} <small>${t.g==='all'?P.length:P.filter(p=>p.g===t.g).length}</small></button>`).join('')}
 function grid(){
   $('grid').innerHTML=P.filter(p=>grp==='all'||p.g===grp).map(p=>`<button class="card" type="button" data-id="${p.id}">
-    <figure><img src="img/c-${p.id}.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/c-${p.id}.webp" alt="${L(p.t)}" loading="lazy" width="1200" height="750"></figure>
     <div class="b"><span class="k">${L(p.k)}</span><h3>${L(p.t)}</h3>
     <div class="m"><span>${L(p.l)}</span><b>${p.y}</b></div></div></button>`).join('');
 }
@@ -484,12 +595,12 @@ function renderProj(){
     `<div class="pnext"><button type="button" data-go="${a.id}"><small>${L(lbl.prev)}</small><b>${L(a.t)}</b></button><button type="button" class="nx" data-go="${b.id}"><small>${L(lbl.next)}</small><b>${L(b.t)}</b></button></div>`;
 }
 function openProj(p,push=true){
-  proj=p;renderProj();$('pj').classList.add('on');$('pj').scrollTop=0;document.body.style.overflow='hidden';
+  proj=p;renderProj();$('pj').classList.add('on');window.hyTrack&&hyTrack('project-view',{project:p.id,title:p.t.en});$('pj').scrollTop=0;document.body.style.overflow='hidden';
   if(push&&location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
   $('pback').focus({preventScroll:true});
 }
 function closeProj(){$('pj').classList.remove('on');document.body.style.overflow='';proj=null;history.replaceState(null,'','#projects')}
-function setMode(m){mode=m;try{localStorage.setItem('hy-mode',m)}catch(e){}renderProj();$('pj').scrollTop=0}
+function setMode(m){mode=m;window.hyTrack&&hyTrack('project-mode',{mode:m});try{localStorage.setItem('hy-mode',m)}catch(e){}renderProj();$('pj').scrollTop=0}
 
 /* ---------- full-screen viewer ---------- */
 function openViewer(title,sub,items,start=0){
@@ -516,6 +627,7 @@ const boardItems=p=>p.pages.map(n=>({src:`img/s/${n2(n)}.webp`,th:`img/t/${n2(n)
 
 function setLang(l){
   lang=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  document.title=l==='ar'?'حسن يوسف | مهندس تخطيط عمراني أول':'Hassan Youssif | Senior Urban Planning Engineer';
   try{localStorage.setItem('hy-lang',l)}catch(e){}
   tabs();grid();ex();if(proj)renderProj();dispatchEvent(new Event('hy-lang'));
 }
@@ -536,8 +648,8 @@ $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('track').addEventListener('click',e=>{if(e.target.tagName==='IMG')zoom()});
 $('vp').onclick=()=>go(idx-1);$('vn').onclick=()=>go(idx+1);
 $('vx').onclick=closeViewer;$('vz').onclick=zoom;$('zx').onclick=()=>$('zoom').classList.remove('on');
-$('openAll').onclick=()=>openViewer(L(ALL.t),L(ALL.l),boardItems(ALL),0);
-$('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+$('openAll').onclick=()=>{window.hyTrack&&hyTrack('full-portfolio');openViewer(L(ALL.t),L(ALL.l),boardItems(ALL),0)};
+$('lang').onclick=()=>{setLang(lang==='ar'?'en':'ar');window.hyTrack&&hyTrack('language',{lang})};
 addEventListener('keydown',e=>{
   if($('zoom').classList.contains('on')){if(e.key==='Escape')$('zoom').classList.remove('on');return}
   if($('vw').classList.contains('on')){
@@ -556,5 +668,20 @@ addEventListener('hashchange',route);
 window.HY={openViewer};setLang(lang);route();
 }
 </script>
-<script src="behance.js"></script></body>
+<script src="behance.js"></script>
+<script>
+{
+const mb=document.getElementById('mb'),mn=document.getElementById('mnav');
+mn.innerHTML=document.querySelector('.nav').innerHTML+'<a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>';
+const set=o=>{mn.hidden=!o;mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>set(mn.hidden);
+mn.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('resize',()=>{if(innerWidth>760)set(false)});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-c],[data-sv]');if(!a||!window.hyTrack)return;
+  if(a.dataset.sv)hyTrack('service-request',{service:a.dataset.sv});else hyTrack('contact-click',{channel:a.dataset.c});
+});
+}
+</script>
+</body>
 </html>
